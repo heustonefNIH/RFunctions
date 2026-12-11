@@ -32,7 +32,7 @@ xlsx.tablefy <- function(
 						TRUE ~ 5
 					)
 				) %>% 
-				arrange(as.numeric(cluster), sort_group, -sort_col) %>% 
+				arrange(cluster, sort_group, -sort_col) %>% 
 				dplyr::select(avg_log2FC, p_val_adj, cluster, gene) %>% 
 				group_by(cluster) %>%
 				group_split() 

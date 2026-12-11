@@ -1,17 +1,3 @@
-# Notes -------------------------------------------------------------------
-
-# For plotting standard QC metrics during preprocessing
-
-
-# Load libraries ----------------------------------------------------------
-
-tryCatch({
-	pacman::p_load(dplyr, Seurat, patchwork, cowplot, ggplot2, qs2, install = F)
-	invisible(sapply(local.functions, source))
-	setwd(rna.dir)
-}, error = function(e){
-	message("Error in setup: ", e$message)
-})
 
 # Metric plots ---------------------------------------------------------------
 
@@ -92,7 +78,7 @@ save.flag <- TRUE
 		plot(p1)
 	}
 	
-	# Visualize the distribution of mitochondrial gene expression detected per cell
+	# Visualize the distribution of ribosomal gene expression detected per cell
 	plot.title <- paste0(file.id, "-percent.ribo_qc")
 	p1 <- metadata %>% 
 		ggplot(aes(x=percent.ribo)) + 
@@ -109,7 +95,24 @@ save.flag <- TRUE
 		plot(p1)
 	}
 	
-	# Visualize the overall complexity of the gene expression by visualizing the genes detected per UMI
+	# Visualize the distribution of hemoglobin gene expression detected per cell
+	plot.title <- paste0(file.id, "-percent.hb_qc")
+	p1 <- metadata %>% 
+		ggplot(aes(x=percent.hb)) + 
+		geom_density(alpha = 0.2) + 
+		theme_classic() +
+		geom_vline(xintercept = 0.2) + 
+		ggtitle(plot.title)
+	if(save.flag){
+		png(filename = file.path(outdir, paste0(plot.title, ".png")), width = px.width, height = px.height)
+		plot(p1)
+		dev.off()
+	}	
+	if(show_plot == TRUE){
+		plot(p1)
+	}
+
+		# Visualize the overall complexity of the gene expression by visualizing the genes detected per UMI
 	plot.title <- paste0(file.id, "-log10GenesPerUMI_qc")
 	p1 <- metadata %>%
 		ggplot(aes(x=log10GenesPerUMI)) +
